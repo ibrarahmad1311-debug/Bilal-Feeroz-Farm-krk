@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BILAL FEEROZ FARM - ERP Login</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1e4d}
+.loginBox{background:#fff;max-width:400px;margin:40px auto;padding:25px;border-radius:15px;text-align:center}
+.loginBox h1{color:#0b1e4d;margin:5px}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.btn{padding:13px;background:#1a4edb;color:#fff;border:0;border-radius:8px;font-weight:bold;width:100%;font-size:15px}
+.btnP{background:#f2994a}
+.btnW{background:#25D366}
+.btnR{background:#e74c3c}
+.top{background:#0b1e4d;color:#fff;padding:10px;text-align:center;font-weight:bold}
+.nav{background:#fff;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;padding:10px;font-weight:bold;font-size:13px}
+.card{margin:10px;padding:18px;border-radius:12px;color:#fff}
+.c1{background:linear-gradient(90deg,#8e2de2,#c94b8a)}
+.c2{background:linear-gradient(90deg,#f2994a,#a35b00)}
+.c3{background:linear-gradient(90deg,#00c9a7,#00695c)}
+.c4{background:linear-gradient(90deg,#1a8cff,#0b1e4d)}
+.card b{font-size:28px;display:block}
+.whiteCard{background:#fff;margin:10px;padding:15px;border-radius:12px}
+.grand{background:#0b1e4d;color:#fff;padding:12px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.grand div{background:#ffffff22;padding:10px;border-radius:8px}
+.grand b{font-size:18px;display:block}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<div class="loginBox">
+<div style="font-size:50px">🐔</div>
+<h1>BILAL FEEROZ FARM</h1>
+<p>ERP Software - Kot Radha Kishan</p>
+<p style="background:#eef2ff;padding:8px;border-radius:6px">Username: <b>Abdul Ghafoor</b><br>Password: <b>4288</b></p>
+<input id="user" placeholder="Username - Abdul Ghafoor">
+<input id="pass" type="password" placeholder="Password - 4288" inputmode="numeric">
+<button class="btn" onclick="login()">🔓 Login Karo</button>
+<p id="err" style="color:red"></p>
+<p style="font-size:12px">User: Abdul Ghafoor | 2026-2027 MAR.</p>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashPage" style="display:none;background:#e8f4f2;min-height:100vh">
+<div class="top">BILAL FEEROZ FARM ▼ &nbsp; User: <span id="showUser">Abdul Ghafoor</span> &nbsp; <button onclick="logout()" style="background:#e74c3c;color:#fff;border:0;padding:5px 10px;border-radius:5px">Logout</button></div>
+<div class="nav"><span>Inventory</span><span>Purchases</span><span>Sales</span><span>Production</span><span>Payroll</span></div>
+
+<div class="card c1"><b>Rs 0</b><span>0 vouchers · 0 awaiting approval</span></div>
+<div class="card c2"><span>Total Sales & Dispatches</span><b>Rs 0</b><span>0 invoices</span></div>
+<div class="card c3"><span>Egg Production</span><b>0 Eggs</b><span>0 shed batches · Stock: Rs 0</span></div>
+<div class="card c4"><span>Active Poultry Flocks</span><b>0 Birds</b><span>0 sheds · Avg FCR 0 · 0 kg/day</span></div>
+
+<div class="whiteCard">
+<h3 style="margin:0">Bank Payment Voucher - Abdul Ghafoor</h3>
+<label style="font-weight:bold;color:#1a4edb">Bank Name:</label>
+<select id="bankSel">
+<option value="">-- Bank Select Karo --</option>
+<option>Meezan Bank Bilal</option>
+<option>MCB</option>
+<option>HBL</option>
+<option>Bank Alfalah</option>
+<option>Askari Bank</option>
+<option>Bank Islami</option>
+<option>Faysal Bank</option>
+<option>NBP</option>
+<option>Bank Al Habib</option>
+<option>Habib Metro</option>
+<option>Jazz Cash Bilal</option>
+<option>Head Office</option>
+<option>Feed Mill</option>
+</select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div><label>Debit:</label><input id="dAmt" type="number" placeholder="0.00" onkeyup="calc()"></div>
+<div><label>Credit:</label><input id="cAmt" type="number" placeholder="0.00" onkeyup="calc()"></div>
+</div>
+<button class="btn" onclick="saveEntry()">✔ Save Voucher</button>
+<div class="grand"><div>Total Debit<b id="gD">0.00</b></div><div>Total Credit<b id="gC">0.00</b></div><div style="background:#00c9a7">Grand Balance<b id="gB">0.00 - OK ✔</b></div></div>
+<div id="list"><p style="color:#888">Koi entry nahi - Sab ZERO hai</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+<button class="btn btnP" onclick="printNow()">🖨️ Print Karo</button>
+<button class="btn btnW" onclick="shareWhatsApp()">📩 WhatsApp Par Bhejo</button>
+</div>
+</div>
+</div>
+
+<script>
+function login(){
+ let u=document.getElementById('user').value.trim();
+ let p=document.getElementById('pass').value.trim();
+ // NAYA PASSWORD - 4288
+ if((u=='Abdul Ghafoor' || u=='Abdul' || u=='abdul' || u=='Abdul Ghafoor ') && p=='4288'){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('dashPage').style.display='block';
+  document.getElementById('showUser').innerText='Abdul Ghafoor';
+  localStorage.setItem('bilal_login','yes');
+ } else {
+  document.getElementById('err').innerText='❌ Galat Username ya Password! Username: Abdul Ghafoor, Password: 4288 likho';
+ }
+}
+function logout(){
+ localStorage.removeItem('bilal_login');
+ document.getElementById('dashPage').style.display='none';
+ document.getElementById('loginPage').style.display='block';
+}
+if(localStorage.getItem('bilal_login')=='yes'){
+ document.getElementById('loginPage').style.display='none';
+ document.getElementById('dashPage').style.display='block';
+}
+let td=0, tc=0;
+function calc(){
+ let d=+document.getElementById('dAmt').value||0;
+ let c=+document.getElementById('cAmt').value||0;
+ document.getElementById('gD').innerText=d.toLocaleString()+'.00';
+ document.getElementById('gC').innerText=c.toLocaleString()+'.00';
+ document.getElementById('gB').innerText=(d-c)==0?'0.00 - OK ✔':(d-c).toLocaleString()+' - NAHI ❌';
+}
+function saveEntry(){
+ let bank=document.getElementById('bankSel').value;
+ if(!bank) return alert('Pehle Bank Select Karo!');
+ let d=+document.getElementById('dAmt').value||0;
+ let c=+document.getElementById('cAmt').value||0;
+ if(d==0) return alert('Pehle Debit likho!');
+ if(d!=c) return alert('Debit aur Credit barabar nahi hai!');
+ td+=d; tc+=c;
+ document.getElementById('list').innerHTML+=`<p>✔ Bank: ${bank} - Debit: ${d.toLocaleString()} - Credit: ${c.toLocaleString()} - By Abdul Ghafoor</p>`;
+ alert('Save Ho Gaya!');
+}
+function printNow(){
+ let html=`<html><head><title>Print</title><style>body{font-family:Arial;padding:20px}h1{text-align:center}</style></head><body><h1>BILAL FEEROZ FARM</h1><p style="text-align:center">User: Abdul Ghafoor</p><hr><p>Total Debit: Rs ${td.toLocaleString()} | Total Credit: Rs ${tc.toLocaleString()}</p><div>${document.getElementById('list').innerHTML}</div></body></html>`;
+ let w=window.open('','_blank'); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{w.print();},500);
+}
+function shareWhatsApp(){
+ window.open('https://wa.me/?text=BILAL FEEROZ FARM - Debit:'+td+' Credit:'+tc);
+}
+</script>
+</body>
+</html>
